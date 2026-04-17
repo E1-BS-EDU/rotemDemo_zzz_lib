@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E1 Portal</title>
+
+    <th:block th:replace="~{fragments/config :: config}"></th:block>
+</head>
+
+<body>
+    <div class="content__wrap">
+        <div layout:fragment="content"></div>
+    </div>
+    <th:block th:replace="~{fragments/loading :: loading}"></th:block>
+	
+	<script>
+		function handleMoreButton() {
+		    const btnWrap = document.querySelector('.content__btns');
+		    if (!btnWrap) return;
+
+		    const isMobile = window.innerWidth <= 768;
+			
+			// 우리가 추가한 more 버튼 제외한 실제 버튼 개수
+		    const realButtons = btnWrap.querySelectorAll('button:not(.btn--more)');
+		    const existingMoreBtn = btnWrap.querySelector('.btn--more');
+			
+			// 버튼이 1개일 경우
+		    if (realButtons.length <= 1) {
+		        btnWrap.classList.remove('content__btns--multiple');
+				
+				// realButtons.style.display = "flex";
+
+		        // 혹시 기존 more 버튼이 있다면 제거
+		        if (existingMoreBtn) {
+		            existingMoreBtn.remove();
+		        }
+
+		        return; // 여기서 종료
+		    } else {
+		        btnWrap.classList.add('content__btns--multiple');
+		    }
+			
+			// 버튼이 2개 이상일 때만 모바일 대응
+		    if (isMobile) {
+		        if (!existingMoreBtn) {
+		            const moreBtn = document.createElement('button');
+		            moreBtn.type = 'button';
+		            moreBtn.className = 'btn-icon btn--gray btn--subtle btn--more';
+		            moreBtn.innerHTML =
+		                '<i class="icon icon-more icon--gray" aria-hidden="true"></i>';
+ 
+		            btnWrap.insertBefore(moreBtn, btnWrap.firstChild);
+		        }
+		    } else {
+				if (existingMoreBtn) {
+				        existingMoreBtn.remove();
+			    }
+
+			    // PC로 돌아가면 inline display 제거
+			    const allBtns = btnWrap.querySelectorAll('.btn:not(.btn--more)');
+			    allBtns.forEach(function (btn) {
+			        btn.style.display = '';
+			    });
+		    }
+			
+		}
+
+		// 최초 실행
+		handleMoreButton();
+
+		// 리사이즈 대응
+		window.addEventListener('resize', handleMoreButton);
+		
+		document.addEventListener('click', function (e) {
+
+		    // 🔥 모바일이 아니면 아무 것도 안 함
+		    if (window.innerWidth > 768) return;
+
+		    const btnWrap = document.querySelector('.content__btns');
+		    if (!btnWrap) return;
+
+		    const moreBtn = e.target.closest('.btn--more');
+		    const insideWrap = e.target.closest('.content__btns');
+		    const clickedNormalBtn = e.target.closest('.btn:not(.btn--more)');
+
+		    const siblings = btnWrap.querySelectorAll('.btn:not(.btn--more)');
+
+		    // more 버튼 클릭 → 토글
+		    if (moreBtn) {
+		        siblings.forEach(function (btn) {
+		            const currentDisplay = window.getComputedStyle(btn).display;
+		            btn.style.display = currentDisplay === 'none' ? 'flex' : 'none';
+		        });
+		        return;
+		    }
+
+		    // 일반 버튼 클릭 → 전부 닫기
+		    if (clickedNormalBtn) {
+		        siblings.forEach(function (btn) {
+					if (siblings.length === 1) return;
+		            btn.style.display = 'none';
+		        });
+		        return;
+		    }
+
+		    // 외부 클릭 → 전부 닫기
+		    if (!insideWrap) {
+		        siblings.forEach(function (btn) {
+					if (siblings.length === 1) return;
+		            btn.style.display = 'none';
+		        });
+		    }
+		});
+
+		window.addEventListener("message", (event) => {
+			const data = event?.data;
+			if (data.type === "CONTENT_TITLE") {
+				document.querySelector(".content__title h3").textContent = data.title;
+			}
+		});
+		
+		(function() {
+			function getCookie(name) {
+				const value = `; ${document.cookie}`;
+				const parts = value.split(`; ${name}=`);
+				if (parts.length === 2) return decodeURIComponent(parts.pop().split(';').shift());
+				return null;
+			}
+			
+			const cookieKeys = ['Authorization', 'userNm', 'siteLang', 'userId', 'deptCd', 'deptNm', 'empDeptAuth'];
+			cookieKeys.forEach(key => {
+				const cookieValue = getCookie(key);
+				if (cookieValue) {
+					localStorage.setItem(key, cookieValue);
+				}
+			});
+		})();
+	</script>
+</body>
+</html>

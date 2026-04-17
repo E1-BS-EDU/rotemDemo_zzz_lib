@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_1" data-name="레이어_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24">
+  <!-- Generator: Adobe Illustrator 30.1.0, SVG Export Plug-In . SVG Version: 2.1.1 Build 136)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#_무제_그라디언트_10);
+      }
+
+      .st1 {
+        fill: url(#_무제_그라디언트_11);
+      }
+    </style>
+    <linearGradient id="_무제_그라디언트_11" data-name="무제 그라디언트 11" x1="11.59" y1="22.23" x2="11.59" y2="14.82" gradientTransform="translate(-.04 27.04) scale(1.04 -1.04)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#eba600"/>
+      <stop offset="1" stop-color="#c28200"/>
+    </linearGradient>
+    <linearGradient id="_무제_그라디언트_10" data-name="무제 그라디언트 10" x1="38.44" y1="16.62" x2="38.44" y2="9.95" gradientTransform="translate(52.04 27.04) rotate(-180) scale(1.04)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffd869"/>
+      <stop offset="1" stop-color="#fec52b"/>
+    </linearGradient>
+  </defs>
+  <path class="st1" d="M12.23,5.53l-1.21-1.21c-.27-.27-.63-.42-1.01-.42H2.98c-.53,0-.95.43-.95.95v14.29c0,.53.43.95.95.95h18.1c.53,0,.95-.43.95-.95V6.76c0-.53-.43-.95-.95-.95h-8.18c-.25,0-.49-.1-.67-.28Z"/>
+  <path class="st0" d="M12.03,11.52l1.84-1.84s.1-.07.17-.07h7.91c.56,0,1,.48.95,1.04l-.78,8.57c-.04.49-.46.87-.95.87H2.88c-.49,0-.89-.36-.95-.85l-.83-7.46c-.02-.14.09-.26.24-.26h10.69Z"/>
+</svg>

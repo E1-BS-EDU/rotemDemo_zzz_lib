@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="_레이어_1" xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24">
+  <!-- Generator: Adobe Illustrator 30.2.1, SVG Export Plug-In . SVG Version: 2.1.1 Build 1)  -->
+  <defs>
+    <style>
+      .st0 {
+        fill: url(#_무제_그라디언트_1147);
+      }
+
+      .st1 {
+        fill: #0080cb;
+      }
+    </style>
+    <linearGradient id="_무제_그라디언트_1147" data-name="무제 그라디언트 1147" x1="1.17" y1="12" x2="19.17" y2="12" gradientUnits="userSpaceOnUse">
+      <stop offset=".26" stop-color="#161b3a"/>
+      <stop offset=".59" stop-color="#1387bf"/>
+      <stop offset="1" stop-color="#0080cb"/>
+    </linearGradient>
+  </defs>
+  <polygon class="st1" points="17.17 15.69 14.22 15.69 19.99 8.32 22.83 8.31 17.17 15.69"/>
+  <path class="st0" d="M2.85,13.64h12.12s-1.6,2.05-1.6,2.05H1.17s1.69-2.05,1.69-2.05ZM7.02,10.35h10.49l1.66-2.04h-9.27c-.42,0-1.44.04-1.98.19-.7.2-1.11.47-1.42.76-.25.23-.69.66-.87.85l-.19.24M15.47,13.01l1.61-2.04H4.95s-1.62,2.05-1.62,2.05h7.46"/>
+</svg>

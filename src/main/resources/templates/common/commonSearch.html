@@ -1,0 +1,62 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <th:block th:fragment="commonSearchModal">
+        <div class="layer-wrap" id="commonSearchModal" tabindex="-1" style="display: none;">
+			
+			<!-- Layer head -->
+            <div class="layer__header">
+                <h3 class="layer-title" id="commonSearchTitle"></h3>
+                <div class="close-box">
+                    <button type="button" class="btn-icon btn-default" onclick="closeCommonSearch()" aria-label="Close">
+                        <span class="icon icon-close" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+			<!-- Layer header -->
+
+			
+			<!-- Layer body -->
+            <div class="layer__body">
+                <div class="search-panel">
+                    
+					
+					<!-- Search bar -->
+					<div class="search-panel__bar">
+						<div class="input--search">
+	                        <input type="text" id="commonSearchKeyword" onkeydown="if(event.key==='Enter'){searchCommon();}" />
+	                        <button type="button" class="btn-icon btn--lightgray btn--circle btn--sm" aria-label="초기화" title="초기화" onclick="refreshCommon()">
+	                            <i class="icon icon-close icon--inverse" aria-hidden="true"></i>
+	                        </button>
+	                        <button type="button" class="btn-icon btn--gray" aria-label="검색" title="검색" onclick="searchCommon()">
+	                            <i class="icon icon-search icon--gray" aria-hidden="true"></i>
+	                        </button>
+	                    </div>
+					</div>
+					<!-- Search bar -->
+
+					
+					<!-- Search result -->
+                    <div class="search-panel__result">
+                        <div class="custom-grid">
+							<div class="custom-grid__head">
+	                            <div id="commonGridHeader" class="custom-grid__rows">
+	                            </div>
+	                        </div>
+	                        <div id="commonGrid" class="custom-grid__body"></div>
+						</div>
+                    </div>
+					<!-- Search result -->
+					
+                </div>
+
+                <div class="layer__btns">
+                    <div class="layer__btns--right">
+                        <button type="button" class="btn btn--contained btn--gray" onclick="closeCommonSearch()">취소</button>
+                    </div>
+                </div>
+            </div>
+			<!-- Layer body -->
+			
+        </div>
+    </th:block>
+</html>

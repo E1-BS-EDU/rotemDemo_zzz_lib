@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="config">
+
+	<script th:inline="javascript">
+		// Base path for XHR in embedded modules
+		let contextPath = /*[[@{/}]]*/ '';
+		if (contextPath.endsWith('/')) {
+			contextPath = contextPath.slice(0, -1);
+		}
+		
+		window.MAIN_PORTAL_URL = /*[[${@environment.getProperty('app.services.zzz')}]]*/ "";
+		if (window.MAIN_PORTAL_URL) {
+			window.LOGIN_URL = `${String(window.MAIN_PORTAL_URL).replace(/\/$/, "")}/login`;
+		}
+		window.WDC_URL = /*[[${@environment.getProperty('app.services.wdc')}]]*/ "";
+	</script>
+	<script>
+		if (!window.API_BASE) {
+			window.API_BASE = `${location.protocol}//${location.hostname}:9002`;
+		}
+		if (!window.apiUrl) {
+			window.apiUrl = function (path) {
+				if (!path) return path;
+				if (/^https?:\/\//i.test(path)) return path;
+				if (path.startsWith("/api/portal")) return path;
+				if (path.startsWith("/api/")) return window.API_BASE + path;
+				return path;
+			};
+		}
+	</script>
+
+	<link rel="icon" type="image/png" sizes="16x16" th:href="@{/img/favicon.png}">
+	<meta name="msapplication-TileColor" content="#ffffff">
+	<meta name="theme-color" content="#ffffff">
+	
+	<link rel="stylesheet" th:href="@{/css/font.css}">
+  	<link rel="stylesheet" th:href="@{/css/variables.css}">
+  	<link rel="stylesheet" th:href="@{/css/common.css}">
+  	<link rel="stylesheet" th:href="@{/css/global.css}">
+	<link rel="stylesheet" th:href="@{/css/responsive.css}">
+	<link rel="stylesheet" th:href="@{/vendor/tui-date-picker/dist/tui-date-picker.css}">
+	<script th:src="@{/vendor/tui-date-picker/dist/tui-date-picker.js}"></script>
+	
+	<!-- 토스트 그리드 그리는 함수 -->
+	<link rel="stylesheet" th:href="@{/vendor/tui-grid/dist/tui-grid.css}">
+	<link rel="stylesheet" th:href="@{/vendor/tui-pagination/dist/tui-pagination.css}">
+
+	<script th:src="@{/vendor/jquery/jquery.min.js}"></script>
+	<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
+	<script th:src="@{/js/fnAjax.js}"></script>
+	<script th:src="@{/js/fnAlert.js}"></script>
+	<script th:src="@{/js/fnConfirm.js}"></script>
+	<script th:src="@{/js/commonString.js}"></script>
+	<script th:src="@{/js/layerPopup.js}"></script>
+
+	<!-- 언어함수 -->
+	<script th:src="@{/js/commonLang.js}"></script>
+
+	<!-- 유틸함수 -->
+	<script th:src="@{/js/util.js}"></script>
+
+	<script th:src="@{/vendor/tui-pagination/dist/tui-pagination.js}"></script>
+ 	<script th:src="@{/vendor/tui-grid/dist/tui-grid.js}"></script>
+ 	<script th:src="@{/js/draw.js}"></script>
+	<script th:src="@{/js/FileSaver.js}"></script>
+	<script type="text/javascript" th:src="@{/js/datepicker.js}"></script>
+   
+	<script th:src="@{/js/moment-with-locales.min.js}"></script>
+	<script th:src="@{/js/common.js}"></script>
+	<script th:src="@{/js/commonSearch.js}"></script>
+	<script th:src="@{/js/treeSelect.js}"></script>
+	<script th:src="@{/js/timePicker.js}"></script>
+  </th:block>
+</html>

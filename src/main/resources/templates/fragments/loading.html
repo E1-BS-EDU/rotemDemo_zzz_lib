@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="loading">
+	
+    <div id="wrap-loading" class="loading-wrap" style="display: none;">
+		
+        <div class="loading" role="status" aria-live="polite">
+			<div class="loading__spinner" aria-hidden="true">
+				<span class="loading__spinner1"></span>
+				<span class="loading__spinner2"></span>
+				<span class="loading__spinner3"></span>
+			</div>
+            <p>Loading...</p>
+        </div>
+		
+    </div>
+	
+</th:block>
+
+</html>
